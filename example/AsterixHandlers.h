@@ -6,7 +6,7 @@
  *
  * Each alias combines:
  *   - Domain data type (SignalProcessing, FlightData, RadarData, TrackData)
- *   - ASTERIX category unpacker (GenericAsterixUnpacker<AsterixCatXXX>)
+ *   - ASTERIX category class (AsterixCatXXX)
  *   - Converter (XxxCatYyyConverter)
  *
  * Usage:
@@ -15,10 +15,8 @@
  *   handler.feedData(rawBytes);
  */
 
-// Core templates
-#include <asterixhandler/core/GenericDataHandler.h>
-#include <asterixhandler/core/GenericAsterixUnpacker.h>
-#include <asterixhandler/core/ThreadSafeQueue.h>
+// Core
+#include <asterixhandler/core/BaseAsterixDataHandler.h>
 
 // Categories
 #include <asterixhandler/categories/AsterixCat002.h>
@@ -47,23 +45,23 @@
 // ============================================================================
 
 /** Handler for CAT 002 (Service Messages) → SignalProcessing */
-using SignalProcessingCat2Handler = GenericDataHandler<
+using SignalProcessingCat2Handler = BaseAsterixDataHandler<
     SignalProcessing,
-    GenericAsterixUnpacker<AsterixCat002>,
+    AsterixCat002,
     SignalProcessingCat2Converter
 >;
 
 /** Handler for CAT 008 (Weather Data) → SignalProcessing */
-using SignalProcessingCat8Handler = GenericDataHandler<
+using SignalProcessingCat8Handler = BaseAsterixDataHandler<
     SignalProcessing,
-    GenericAsterixUnpacker<AsterixCat008>,
+    AsterixCat008,
     SignalProcessingCat8Converter
 >;
 
 /** Handler for CAT 010 (SMR/Surface Movement) → SignalProcessing */
-using SignalProcessingCat10Handler = GenericDataHandler<
+using SignalProcessingCat10Handler = BaseAsterixDataHandler<
     SignalProcessing,
-    GenericAsterixUnpacker<AsterixCat010>,
+    AsterixCat010,
     SignalProcessingCat10Converter
 >;
 
@@ -72,9 +70,9 @@ using SignalProcessingCat10Handler = GenericDataHandler<
 // ============================================================================
 
 /** Handler for CAT 021 (ADS-B Target Reports) → FlightData */
-using FlightDataCat21Handler = GenericDataHandler<
+using FlightDataCat21Handler = BaseAsterixDataHandler<
     FlightData,
-    GenericAsterixUnpacker<AsterixCat021>,
+    AsterixCat021,
     FlightDataCat21Converter
 >;
 
@@ -83,9 +81,9 @@ using FlightDataCat21Handler = GenericDataHandler<
 // ============================================================================
 
 /** Handler for CAT 048 (Monoradar Target Reports) → RadarData */
-using RadarDataCat48Handler = GenericDataHandler<
+using RadarDataCat48Handler = BaseAsterixDataHandler<
     RadarData,
-    GenericAsterixUnpacker<AsterixCat048>,
+    AsterixCat048,
     RadarDataCat48Converter
 >;
 
@@ -94,9 +92,9 @@ using RadarDataCat48Handler = GenericDataHandler<
 // ============================================================================
 
 /** Handler for CAT 062 (System Track Data) → TrackData */
-using TrackDataCat62Handler = GenericDataHandler<
+using TrackDataCat62Handler = BaseAsterixDataHandler<
     TrackData,
-    GenericAsterixUnpacker<AsterixCat062>,
+    AsterixCat062,
     TrackDataCat62Converter
 >;
 

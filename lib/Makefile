@@ -49,8 +49,7 @@ OBJECTS_DIR   = ./
 
 ####### Files
 
-SOURCES       = include/asterixhandler/core/BaseAsterixDataHandler.cpp \
-		include/asterixhandler/categories/AsterixCatBase.cpp \
+SOURCES       = include/asterixhandler/categories/AsterixCatBase.cpp \
 		include/asterixhandler/categories/AsterixCat002.cpp \
 		include/asterixhandler/categories/AsterixCat008.cpp \
 		include/asterixhandler/categories/AsterixCat010.cpp \
@@ -67,8 +66,7 @@ SOURCES       = include/asterixhandler/core/BaseAsterixDataHandler.cpp \
 		include/asterixhandler/converters/FlightDataCat21Converter.cpp \
 		include/asterixhandler/converters/RadarDataCat48Converter.cpp \
 		include/asterixhandler/converters/TrackDataCat62Converter.cpp 
-OBJECTS       = BaseAsterixDataHandler.o \
-		AsterixCatBase.o \
+OBJECTS       = AsterixCatBase.o \
 		AsterixCat002.o \
 		AsterixCat008.o \
 		AsterixCat010.o \
@@ -164,8 +162,6 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		lib.pro include/asterixhandler/core/IAsterixConverter.h \
 		include/asterixhandler/core/ThreadSafeQueue.h \
 		include/asterixhandler/core/BaseAsterixDataHandler.h \
-		include/asterixhandler/core/GenericAsterixUnpacker.h \
-		include/asterixhandler/core/GenericDataHandler.h \
 		include/asterixhandler/categories/AsterixCatBase.h \
 		include/asterixhandler/categories/AsterixCat002.h \
 		include/asterixhandler/categories/AsterixCat008.h \
@@ -182,8 +178,7 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		include/asterixhandler/converters/SignalProcessingCat10Converter.h \
 		include/asterixhandler/converters/FlightDataCat21Converter.h \
 		include/asterixhandler/converters/RadarDataCat48Converter.h \
-		include/asterixhandler/converters/TrackDataCat62Converter.h include/asterixhandler/core/BaseAsterixDataHandler.cpp \
-		include/asterixhandler/categories/AsterixCatBase.cpp \
+		include/asterixhandler/converters/TrackDataCat62Converter.h include/asterixhandler/categories/AsterixCatBase.cpp \
 		include/asterixhandler/categories/AsterixCat002.cpp \
 		include/asterixhandler/categories/AsterixCat008.cpp \
 		include/asterixhandler/categories/AsterixCat010.cpp \
@@ -385,8 +380,8 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents include/asterixhandler/core/IAsterixConverter.h include/asterixhandler/core/ThreadSafeQueue.h include/asterixhandler/core/BaseAsterixDataHandler.h include/asterixhandler/core/GenericAsterixUnpacker.h include/asterixhandler/core/GenericDataHandler.h include/asterixhandler/categories/AsterixCatBase.h include/asterixhandler/categories/AsterixCat002.h include/asterixhandler/categories/AsterixCat008.h include/asterixhandler/categories/AsterixCat010.h include/asterixhandler/categories/AsterixCat021.h include/asterixhandler/categories/AsterixCat048.h include/asterixhandler/categories/AsterixCat062.h include/asterixhandler/datatypes/SignalProcessing.h include/asterixhandler/datatypes/FlightData.h include/asterixhandler/datatypes/RadarData.h include/asterixhandler/datatypes/TrackData.h include/asterixhandler/converters/SignalProcessingCat2Converter.h include/asterixhandler/converters/SignalProcessingCat8Converter.h include/asterixhandler/converters/SignalProcessingCat10Converter.h include/asterixhandler/converters/FlightDataCat21Converter.h include/asterixhandler/converters/RadarDataCat48Converter.h include/asterixhandler/converters/TrackDataCat62Converter.h $(DISTDIR)/
-	$(COPY_FILE) --parents include/asterixhandler/core/BaseAsterixDataHandler.cpp include/asterixhandler/categories/AsterixCatBase.cpp include/asterixhandler/categories/AsterixCat002.cpp include/asterixhandler/categories/AsterixCat008.cpp include/asterixhandler/categories/AsterixCat010.cpp include/asterixhandler/categories/AsterixCat021.cpp include/asterixhandler/categories/AsterixCat048.cpp include/asterixhandler/categories/AsterixCat062.cpp include/asterixhandler/datatypes/SignalProcessing.cpp include/asterixhandler/datatypes/FlightData.cpp include/asterixhandler/datatypes/RadarData.cpp include/asterixhandler/datatypes/TrackData.cpp include/asterixhandler/converters/SignalProcessingCat2Converter.cpp include/asterixhandler/converters/SignalProcessingCat8Converter.cpp include/asterixhandler/converters/SignalProcessingCat10Converter.cpp include/asterixhandler/converters/FlightDataCat21Converter.cpp include/asterixhandler/converters/RadarDataCat48Converter.cpp include/asterixhandler/converters/TrackDataCat62Converter.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents include/asterixhandler/core/IAsterixConverter.h include/asterixhandler/core/ThreadSafeQueue.h include/asterixhandler/core/BaseAsterixDataHandler.h include/asterixhandler/categories/AsterixCatBase.h include/asterixhandler/categories/AsterixCat002.h include/asterixhandler/categories/AsterixCat008.h include/asterixhandler/categories/AsterixCat010.h include/asterixhandler/categories/AsterixCat021.h include/asterixhandler/categories/AsterixCat048.h include/asterixhandler/categories/AsterixCat062.h include/asterixhandler/datatypes/SignalProcessing.h include/asterixhandler/datatypes/FlightData.h include/asterixhandler/datatypes/RadarData.h include/asterixhandler/datatypes/TrackData.h include/asterixhandler/converters/SignalProcessingCat2Converter.h include/asterixhandler/converters/SignalProcessingCat8Converter.h include/asterixhandler/converters/SignalProcessingCat10Converter.h include/asterixhandler/converters/FlightDataCat21Converter.h include/asterixhandler/converters/RadarDataCat48Converter.h include/asterixhandler/converters/TrackDataCat62Converter.h $(DISTDIR)/
+	$(COPY_FILE) --parents include/asterixhandler/categories/AsterixCatBase.cpp include/asterixhandler/categories/AsterixCat002.cpp include/asterixhandler/categories/AsterixCat008.cpp include/asterixhandler/categories/AsterixCat010.cpp include/asterixhandler/categories/AsterixCat021.cpp include/asterixhandler/categories/AsterixCat048.cpp include/asterixhandler/categories/AsterixCat062.cpp include/asterixhandler/datatypes/SignalProcessing.cpp include/asterixhandler/datatypes/FlightData.cpp include/asterixhandler/datatypes/RadarData.cpp include/asterixhandler/datatypes/TrackData.cpp include/asterixhandler/converters/SignalProcessingCat2Converter.cpp include/asterixhandler/converters/SignalProcessingCat8Converter.cpp include/asterixhandler/converters/SignalProcessingCat10Converter.cpp include/asterixhandler/converters/FlightDataCat21Converter.cpp include/asterixhandler/converters/RadarDataCat48Converter.cpp include/asterixhandler/converters/TrackDataCat62Converter.cpp $(DISTDIR)/
 
 
 clean: compiler_clean 
@@ -432,9 +427,6 @@ compiler_lex_clean:
 compiler_clean: compiler_moc_predefs_clean 
 
 ####### Compile
-
-BaseAsterixDataHandler.o: include/asterixhandler/core/BaseAsterixDataHandler.cpp include/asterixhandler/core/BaseAsterixDataHandler.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o BaseAsterixDataHandler.o include/asterixhandler/core/BaseAsterixDataHandler.cpp
 
 AsterixCatBase.o: include/asterixhandler/categories/AsterixCatBase.cpp include/asterixhandler/categories/AsterixCatBase.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o AsterixCatBase.o include/asterixhandler/categories/AsterixCatBase.cpp

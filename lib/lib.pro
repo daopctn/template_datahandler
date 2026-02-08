@@ -11,8 +11,6 @@ HEADERS += \
     include/asterixhandler/core/IAsterixConverter.h \
     include/asterixhandler/core/ThreadSafeQueue.h \
     include/asterixhandler/core/BaseAsterixDataHandler.h \
-    include/asterixhandler/core/GenericAsterixUnpacker.h \
-    include/asterixhandler/core/GenericDataHandler.h \
     include/asterixhandler/categories/AsterixCatBase.h \
     include/asterixhandler/categories/AsterixCat002.h \
     include/asterixhandler/categories/AsterixCat008.h \
@@ -32,7 +30,6 @@ HEADERS += \
     include/asterixhandler/converters/TrackDataCat62Converter.h
 
 SOURCES += \
-    include/asterixhandler/core/BaseAsterixDataHandler.cpp \
     include/asterixhandler/categories/AsterixCatBase.cpp \
     include/asterixhandler/categories/AsterixCat002.cpp \
     include/asterixhandler/categories/AsterixCat008.cpp \

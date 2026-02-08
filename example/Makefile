@@ -361,10 +361,8 @@ compiler_clean: compiler_moc_predefs_clean
 ####### Compile
 
 main.o: main.cpp AsterixHandlers.h \
-		../lib/include/asterixhandler/core/GenericDataHandler.h \
 		../lib/include/asterixhandler/core/BaseAsterixDataHandler.h \
 		../lib/include/asterixhandler/core/ThreadSafeQueue.h \
-		../lib/include/asterixhandler/core/GenericAsterixUnpacker.h \
 		../lib/include/asterixhandler/categories/AsterixCat002.h \
 		../lib/include/asterixhandler/categories/AsterixCatBase.h \
 		../lib/include/asterixhandler/categories/AsterixCat008.h \
